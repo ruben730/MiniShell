@@ -45,7 +45,11 @@ Minishell es un intérprete de comandos diseñado para ejecutar mandatos en **fo
 
 ## Uso
 
-1. Compilar el programa (si aplica según tu implementación).  
+1. Compilar el programa (si aplica según tu implementación):
+
+```bash
+gcc -Wall -Wextra myshell.c libparser.a -o mishell -static
+```
 2. Ejecutar el minishell desde la terminal:  
 
 ```bash
