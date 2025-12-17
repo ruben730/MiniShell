@@ -2,8 +2,7 @@
 
 #include "parser.h"
 
-int
-main(void) {
+int main(void) {
 	char buf[1024];
 	tline * line;
 	int i,j;
