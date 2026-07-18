@@ -1,56 +1,187 @@
-# Practica 2 - Minishell
+# 🖥️ Minishell
 
-Minishell es un intérprete de comandos diseñado para ejecutar mandatos en **foreground** y **background**, soportando pipes, redirecciones y mandatos internos. Esta práctica tiene como objetivo principal la implementación de un minishell funcional que cumpla con todas las especificaciones de manejo de procesos, señales y redirecciones.
+> **Implementación de un intérprete de comandos (Unix Shell) desarrollado en C**, con soporte para gestión de procesos, tuberías, redirecciones de entrada/salida, control de trabajos (*job control*) y manejo de señales POSIX.
 
----
-
-## Características principales
-
-- Ejecución de mandatos con uno o varios argumentos.
-- Soporte para **pipes** (`|`) entre múltiples mandatos.
-- Redirecciones:
-  - Entrada: `< fichero` (solo en el primer mandato de un pipe)
-  - Salida: `> fichero` (solo en el último mandato de un pipe)
-  - Error: `>& fichero` (solo en el último mandato de un pipe)
-- Ejecución en **background** usando `&` mostrando el PID del proceso sin bloquear el prompt.
-- Manejo de **señales**:
-  - `SIGINT` (Ctrl-C): no interrumpe el minishell ni procesos en background.
-  - `SIGTSTP` (Ctrl-Z): detiene los procesos en foreground sin parar el minishell.
-- Mandatos internos:
-  - `cd`: cambio de directorio con rutas absolutas o relativas, y acceso al `HOME`.
-  - `exit`: termina el minishell de forma ordenada.
-  - `umask`: establece o muestra la máscara de permisos para nuevos ficheros.
-  - `jobs`: lista los trabajos en background o detenidos por `SIGTSTP`.
-  - `bg`: reanuda la ejecución de trabajos detenidos en background.
+Este proyecto reproduce el comportamiento básico de una shell Unix, centrándose en conceptos fundamentales de **Sistemas Operativos**, **programación de procesos** y **llamadas al sistema POSIX**. El objetivo ha sido desarrollar una solución modular, robusta y cercana al funcionamiento de un shell real.
 
 ---
 
-## Objetivos parciales
+## ✨ Características
 
-| Objetivo | Descripción | Puntos |
-|----------|-------------|--------|
-| 1 | Ejecutar un mandato en foreground con 0 o más argumentos | 0.5 |
-| 2 | Ejecutar un mandato en foreground con redirecciones de entrada y salida | 1 |
-| 3 | Ejecutar dos mandatos en foreground con pipe y posibles redirecciones | 1 |
-| 4 | Ejecutar más de dos mandatos en foreground con pipe y redirecciones | 2.5 |
-| 5 | Ejecutar el mandato interno `cd` | 0.5 |
-| 6 | Ejecutar mandatos en foreground y background con más de dos comandos, manejando `jobs` y `bg` | 2 |
-| 7 | Manejar señales `SIGINT` y `SIGTSTP` correctamente | 1 |
-| 8 | Ejecutar el mandato interno `exit` | 0.5 |
-| 9 | Ejecutar el mandato interno `umask` | 1 |
+### ⚙️ Ejecución de comandos
 
-> **Nota:** Todos los objetivos se deben cumplir con un único programa genérico. No se deben crear versiones separadas para cada objetivo.
+- Ejecución de comandos con cualquier número de argumentos.
+- Procesos en **foreground** y **background**.
+- Ejecución de cadenas de comandos mediante **pipes (`|`)**.
+
+### 📂 Redirecciones
+
+Soporte para las redirecciones más utilizadas en sistemas Unix:
+
+- Entrada (`<`)
+- Salida (`>`)
+- Error estándar (`>&`)
+
+Las redirecciones se aplican respetando el comportamiento esperado en pipelines.
+
+### 🔄 Job Control
+
+Gestión completa de procesos en segundo plano:
+
+- Ejecución mediante `&`
+- Visualización del PID de los procesos en background
+- Listado de trabajos activos
+- Reanudación de procesos detenidos
+
+### 🛡️ Gestión de señales
+
+Implementación del comportamiento esperado de una shell frente a señales POSIX:
+
+- `SIGINT (Ctrl + C)`
+- `SIGTSTP (Ctrl + Z)`
+
+El minishell permanece operativo mientras administra correctamente los procesos en ejecución.
+
+### 💻 Comandos internos
+
+Implementación de los siguientes *built-in commands*:
+
+| Comando | Descripción |
+|---------|-------------|
+| `cd` | Cambio de directorio (rutas relativas, absolutas y HOME). |
+| `exit` | Finaliza el intérprete de comandos. |
+| `umask` | Consulta o modifica la máscara de permisos. |
+| `jobs` | Muestra los procesos en background o suspendidos. |
+| `bg` | Reanuda un proceso detenido en segundo plano. |
 
 ---
 
-## Uso
+# 🏗️ Arquitectura
 
-1. Compilar el programa (si aplica según tu implementación):
+El proyecto está construido sobre llamadas al sistema POSIX, haciendo uso de mecanismos como:
+
+- `fork()`
+- `execvp()`
+- `waitpid()`
+- `pipe()`
+- `dup2()`
+- `open()`
+- `signal()`
+- `kill()`
+
+Esto permite replicar el comportamiento esencial de un shell Unix real manteniendo una implementación clara y modular.
+
+---
+
+## 🎯 Funcionalidades implementadas
+
+| Funcionalidad | Estado |
+|--------------|:------:|
+| Ejecución de comandos | ✅ |
+| Argumentos múltiples | ✅ |
+| Pipes entre comandos | ✅ |
+| Redirecciones de entrada | ✅ |
+| Redirecciones de salida | ✅ |
+| Redirección de errores | ✅ |
+| Procesos en background | ✅ |
+| Gestión de jobs | ✅ |
+| Comando `bg` | ✅ |
+| Comando `cd` | ✅ |
+| Comando `exit` | ✅ |
+| Comando `umask` | ✅ |
+| Manejo de señales (`SIGINT` / `SIGTSTP`) | ✅ |
+
+---
+
+## 🚀 Compilación
 
 ```bash
-gcc -Wall -Wextra myshell.c libparser.a -o mishell -static
+gcc -Wall -Wextra myshell.c libparser.a -o minishell -static
 ```
-2. Ejecutar el minishell desde la terminal:  
+
+---
+
+## ▶️ Ejecución
 
 ```bash
 ./minishell
+```
+
+---
+
+## 🧪 Ejemplos de uso
+
+Ejecutar un comando:
+
+```bash
+ls -la
+```
+
+Pipeline:
+
+```bash
+cat fichero.txt | grep error | wc -l
+```
+
+Redirección de salida:
+
+```bash
+ls > salida.txt
+```
+
+Redirección de entrada:
+
+```bash
+sort < datos.txt
+```
+
+Proceso en background:
+
+```bash
+sleep 20 &
+```
+
+Mostrar trabajos activos:
+
+```bash
+jobs
+```
+
+Reanudar un trabajo:
+
+```bash
+bg
+```
+
+---
+
+## 🛠️ Tecnologías
+
+- **Lenguaje:** C
+- **Sistema:** Linux / Unix
+- **APIs:** POSIX
+- **Compilador:** GCC
+- **Paradigma:** Programación de sistemas
+
+---
+
+## 📚 Competencias demostradas
+
+Este proyecto pone en práctica conocimientos avanzados de:
+
+- Programación de Sistemas
+- Sistemas Operativos
+- Gestión de procesos
+- Comunicación entre procesos (IPC)
+- Pipes y redirecciones
+- Manejo de señales POSIX
+- Job Control
+- Programación en C
+- Llamadas al sistema Unix
+- Gestión de memoria y recursos del sistema
+
+---
+
+## 📄 Licencia
+
+Proyecto desarrollado con fines académicos como práctica de **Sistemas Operativos**, orientado a la implementación de un intérprete de comandos compatible con los principios básicos de un shell Unix.
