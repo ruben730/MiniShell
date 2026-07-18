@@ -1,64 +1,64 @@
 # 🖥️ Minishell
 
-> **Implementación de un intérprete de comandos (Unix Shell) desarrollado en C**, con soporte para gestión de procesos, tuberías, redirecciones de entrada/salida, control de trabajos (*job control*) y manejo de señales POSIX.
+> **Implementation of a Unix shell interpreter developed in C**, featuring process management, pipes, input/output redirection, job control, and POSIX signal handling.
 
-Este proyecto reproduce el comportamiento básico de una shell Unix, centrándose en conceptos fundamentales de **Sistemas Operativos**, **programación de procesos** y **llamadas al sistema POSIX**. El objetivo ha sido desarrollar una solución modular, robusta y cercana al funcionamiento de un shell real.
+This project reproduces the basic behavior of a Unix shell, focusing on fundamental concepts of **Operating Systems**, **process programming**, and **POSIX system calls**. The goal was to develop a modular, robust implementation that closely resembles the behavior of a real Unix shell.
 
 ---
 
-## ✨ Características
+## ✨ Features
 
-### ⚙️ Ejecución de comandos
+### ⚙️ Command Execution
 
-- Ejecución de comandos con cualquier número de argumentos.
-- Procesos en **foreground** y **background**.
-- Ejecución de cadenas de comandos mediante **pipes (`|`)**.
+- Execute commands with any number of arguments.
+- Support for **foreground** and **background** processes.
+- Execute command pipelines using **pipes (`|`)**.
 
-### 📂 Redirecciones
+### 📂 Redirections
 
-Soporte para las redirecciones más utilizadas en sistemas Unix:
+Support for the most commonly used Unix redirections:
 
-- Entrada (`<`)
-- Salida (`>`)
-- Error estándar (`>&`)
+- Input (`<`)
+- Output (`>`)
+- Standard error (`>&`)
 
-Las redirecciones se aplican respetando el comportamiento esperado en pipelines.
+Redirections are applied while preserving the expected behavior within pipelines.
 
 ### 🔄 Job Control
 
-Gestión completa de procesos en segundo plano:
+Complete background process management:
 
-- Ejecución mediante `&`
-- Visualización del PID de los procesos en background
-- Listado de trabajos activos
-- Reanudación de procesos detenidos
+- Background execution using `&`
+- Display of background process PIDs
+- Listing active jobs
+- Resuming stopped processes
 
-### 🛡️ Gestión de señales
+### 🛡️ Signal Handling
 
-Implementación del comportamiento esperado de una shell frente a señales POSIX:
+Implements the expected shell behavior for POSIX signals:
 
 - `SIGINT (Ctrl + C)`
 - `SIGTSTP (Ctrl + Z)`
 
-El minishell permanece operativo mientras administra correctamente los procesos en ejecución.
+The minishell remains operational while correctly managing running processes.
 
-### 💻 Comandos internos
+### 💻 Built-in Commands
 
-Implementación de los siguientes *built-in commands*:
+Implementation of the following built-in commands:
 
-| Comando | Descripción |
+| Command | Description |
 |---------|-------------|
-| `cd` | Cambio de directorio (rutas relativas, absolutas y HOME). |
-| `exit` | Finaliza el intérprete de comandos. |
-| `umask` | Consulta o modifica la máscara de permisos. |
-| `jobs` | Muestra los procesos en background o suspendidos. |
-| `bg` | Reanuda un proceso detenido en segundo plano. |
+| `cd` | Change the current directory (relative paths, absolute paths, and HOME). |
+| `exit` | Exit the shell interpreter. |
+| `umask` | View or modify the file creation mask. |
+| `jobs` | Display background or suspended processes. |
+| `bg` | Resume a stopped process in the background. |
 
 ---
 
-# 🏗️ Arquitectura
+# 🏗️ Architecture
 
-El proyecto está construido sobre llamadas al sistema POSIX, haciendo uso de mecanismos como:
+The project is built on top of POSIX system calls, making use of mechanisms such as:
 
 - `fork()`
 - `execvp()`
@@ -69,31 +69,31 @@ El proyecto está construido sobre llamadas al sistema POSIX, haciendo uso de me
 - `signal()`
 - `kill()`
 
-Esto permite replicar el comportamiento esencial de un shell Unix real manteniendo una implementación clara y modular.
+These system calls enable the implementation to replicate the essential behavior of a real Unix shell while maintaining a clear and modular design.
 
 ---
 
-## 🎯 Funcionalidades implementadas
+## 🎯 Implemented Features
 
-| Funcionalidad | Estado |
+| Feature | Status |
 |--------------|:------:|
-| Ejecución de comandos | ✅ |
-| Argumentos múltiples | ✅ |
-| Pipes entre comandos | ✅ |
-| Redirecciones de entrada | ✅ |
-| Redirecciones de salida | ✅ |
-| Redirección de errores | ✅ |
-| Procesos en background | ✅ |
-| Gestión de jobs | ✅ |
-| Comando `bg` | ✅ |
-| Comando `cd` | ✅ |
-| Comando `exit` | ✅ |
-| Comando `umask` | ✅ |
-| Manejo de señales (`SIGINT` / `SIGTSTP`) | ✅ |
+| Command execution | ✅ |
+| Multiple arguments | ✅ |
+| Command pipelines | ✅ |
+| Input redirection | ✅ |
+| Output redirection | ✅ |
+| Error redirection | ✅ |
+| Background processes | ✅ |
+| Job control | ✅ |
+| `bg` command | ✅ |
+| `cd` command | ✅ |
+| `exit` command | ✅ |
+| `umask` command | ✅ |
+| Signal handling (`SIGINT` / `SIGTSTP`) | ✅ |
 
 ---
 
-## 🚀 Compilación
+## 🚀 Compilation
 
 ```bash
 gcc -Wall -Wextra myshell.c libparser.a -o minishell -static
@@ -101,7 +101,7 @@ gcc -Wall -Wextra myshell.c libparser.a -o minishell -static
 
 ---
 
-## ▶️ Ejecución
+## ▶️ Running
 
 ```bash
 ./minishell
@@ -109,9 +109,9 @@ gcc -Wall -Wextra myshell.c libparser.a -o minishell -static
 
 ---
 
-## 🧪 Ejemplos de uso
+## 🧪 Usage Examples
 
-Ejecutar un comando:
+Run a command:
 
 ```bash
 ls -la
@@ -120,34 +120,34 @@ ls -la
 Pipeline:
 
 ```bash
-cat fichero.txt | grep error | wc -l
+cat file.txt | grep error | wc -l
 ```
 
-Redirección de salida:
+Output redirection:
 
 ```bash
-ls > salida.txt
+ls > output.txt
 ```
 
-Redirección de entrada:
+Input redirection:
 
 ```bash
-sort < datos.txt
+sort < data.txt
 ```
 
-Proceso en background:
+Background process:
 
 ```bash
 sleep 20 &
 ```
 
-Mostrar trabajos activos:
+List active jobs:
 
 ```bash
 jobs
 ```
 
-Reanudar un trabajo:
+Resume a job:
 
 ```bash
 bg
@@ -155,33 +155,33 @@ bg
 
 ---
 
-## 🛠️ Tecnologías
+## 🛠️ Technologies
 
-- **Lenguaje:** C
-- **Sistema:** Linux / Unix
+- **Language:** C
+- **Platform:** Linux / Unix
 - **APIs:** POSIX
-- **Compilador:** GCC
-- **Paradigma:** Programación de sistemas
+- **Compiler:** GCC
+- **Paradigm:** Systems Programming
 
 ---
 
-## 📚 Competencias demostradas
+## 📚 Skills Demonstrated
 
-Este proyecto pone en práctica conocimientos avanzados de:
+This project demonstrates advanced knowledge of:
 
-- Programación de Sistemas
-- Sistemas Operativos
-- Gestión de procesos
-- Comunicación entre procesos (IPC)
-- Pipes y redirecciones
-- Manejo de señales POSIX
+- Systems Programming
+- Operating Systems
+- Process Management
+- Inter-Process Communication (IPC)
+- Pipes and Redirections
+- POSIX Signal Handling
 - Job Control
-- Programación en C
-- Llamadas al sistema Unix
-- Gestión de memoria y recursos del sistema
+- C Programming
+- Unix System Calls
+- Memory and System Resource Management
 
 ---
 
-## 📄 Licencia
+## 📄 License
 
-Proyecto desarrollado con fines académicos como práctica de **Sistemas Operativos**, orientado a la implementación de un intérprete de comandos compatible con los principios básicos de un shell Unix.
+Project developed for academic purposes as part of an **Operating Systems** course, focused on implementing a command-line interpreter compatible with the fundamental principles of a Unix shell.
